@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Voice Control",
+  "version": "1.0.0",
+  "description": "Control YouTube in your browser using voice commands.",
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
