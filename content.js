@@ -286,6 +286,61 @@
     }
   }
 
+  // Go to the YouTube Home page (using the YouTube logo for fast SPA navigation).
+  function goHome() {
+    hideNumbers();
+
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+
+    const homeLink = findFirstElement([
+      "ytd-topbar-logo-renderer a#logo[href='/']",
+      "a#logo[href='/']",
+      "a[title='YouTube Home']",
+    ]);
+
+    if (homeLink && isElementVisible(homeLink)) {
+      homeLink.click();
+      setTimeout(() => {
+        if (window.location.pathname !== "/") {
+          window.location.href = "https://www.youtube.com/";
+        }
+      }, 150);
+      return;
+    }
+
+    window.location.href = "https://www.youtube.com/";
+  }
+
+  // Click YouTube's Skip Ad button if one is currently visible and ready.
+  function skipAd() {
+    const selectors = [
+      ".ytp-skip-ad-button",
+      "button.ytp-skip-ad-button",
+      ".ytp-ad-skip-button-modern",
+      "button.ytp-ad-skip-button-modern",
+      ".ytp-ad-skip-button",
+      "button.ytp-ad-skip-button",
+      ".ytp-ad-skip-button-slot button",
+      "[id^='skip-button'] button",
+      "#movie_player .video-ads button[aria-label*='Skip']",
+    ];
+
+    const player = document.getElementById("movie_player");
+    const scopes = player ? [player, document] : [document];
+
+    for (const scope of scopes) {
+      for (const selector of selectors) {
+        const button = scope.querySelector(selector);
+        if (button && isClickable(button) && !button.disabled) {
+          button.click();
+          return;
+        }
+      }
+    }
+  }
+
   // Stores badge number -> clickable video <a> link (e.g., 5 -> <a>).
   const numberedVideos = new Map();
 
@@ -559,8 +614,8 @@
   // =========================================================================
   // Add new voice phrases on the left and the function to run on the right.
   const COMMANDS = {
-    play: playVideo,
-    pause: pauseVideo,
+    "play video": playVideo,
+    "stop video": pauseVideo,
     "scroll down": () => scrollPage(1),
     "scroll up": () => scrollPage(-1),
     next: nextVideo,
@@ -568,10 +623,12 @@
     "full screen": toggleFullScreen,
     fullscreen: toggleFullScreen,
     forward: () => seekVideo(10),
-    back: () => seekVideo(-10),
+    backward: () => seekVideo(-10),
     "volume up": () => changeVolume(0.1),
     "volume down": () => changeVolume(-0.1),
     mute: toggleMute,
+    home: goHome,
+    skip: skipAd,
     "show numbers": showNumbers,
     "hide numbers": hideNumbers,
     click: clickNumberedVideo,

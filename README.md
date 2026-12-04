@@ -33,6 +33,8 @@ A lightweight Chrome extension (Manifest V3) that lets you control YouTube using
 | `"volume up"` | Increase volume by 10% |
 | `"volume down"` | Decrease volume by 10% |
 | `"mute"` | Mute or unmute the video |
+| `"home"` | Go to the YouTube Home page |
+| `"skip"` | Click the Skip Ad button when available |
 
 ### Stage 3
 | Command | Action |
